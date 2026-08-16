@@ -9,3 +9,5 @@ testdata/private/
 
 # Local scratch / packaging artifacts
 *.tgz
+fayda-decoder-site.zip
+site/.npm-version.cache
