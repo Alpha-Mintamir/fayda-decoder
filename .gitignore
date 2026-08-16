@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Real card samples for local regression testing only. Never commit these:
+# they contain a real face image and national ID number.
+testdata/private/
+
+# Local scratch / packaging artifacts
+*.tgz

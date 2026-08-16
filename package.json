@@ -1,0 +1,12 @@
+{
+  "name": "fayda-decoder-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm test --workspace=packages/js",
+    "build": "npm run build --workspace=packages/js",
+    "vectors": "node packages/js/scripts/generate-vectors.mjs"
+  }
+}

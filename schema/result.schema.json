@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fayda-decoder/fayda-decoder/schema/result.schema.json",
+  "title": "FaydaResult",
+  "description": "Result of decoding a Fayda ID QR payload.",
+  "oneOf": [{ "$ref": "#/$defs/success" }, { "$ref": "#/$defs/failure" }],
+  "$defs": {
+    "success": {
+      "type": "object",
+      "required": ["ok", "document", "payload_version", "fields", "signature", "raw", "meta"],
+      "properties": {
+        "ok": { "const": true },
+        "document": { "const": "fayda" },
+        "payload_version": { "type": "string" },
+        "fields": {
+          "type": "object",
+          "required": ["full_name", "gender", "fan", "date_of_birth", "face"],
+          "properties": {
+            "full_name": { "type": "string", "minLength": 1 },
+            "gender": { "enum": ["M", "F", null] },
+            "fan": {
+              "oneOf": [{ "type": "string", "pattern": "^\\d{10,20}$" }, { "type": "null" }]
+            },
+            "date_of_birth": {
+              "oneOf": [
+                { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+                { "type": "null" }
+              ]
+            },
+            "face": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": ["format", "base64"],
+                  "properties": {
+                    "format": { "const": "webp" },
+                    "base64": { "type": "string" }
+                  }
+                },
+                { "type": "null" }
+              ]
+            }
+          }
+        },
+        "signature": {
+          "type": "object",
+          "required": ["present", "verified", "jws"],
+          "properties": {
+            "present": { "type": "boolean" },
+            "verified": { "type": "null" },
+            "jws": { "type": ["string", "null"] }
+          }
+        },
+        "raw": { "$ref": "#/$defs/raw" },
+        "meta": {
+          "type": "object",
+          "required": ["library", "version"],
+          "properties": {
+            "library": { "type": "string" },
+            "version": { "type": "string" }
+          }
+        }
+      }
+    },
+    "failure": {
+      "type": "object",
+      "required": ["ok", "error"],
+      "properties": {
+        "ok": { "const": false },
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": {
+            "code": {
+              "enum": ["NO_QR_FOUND", "QR_UNREADABLE", "NOT_FAYDA", "UNSUPPORTED_VERSION"]
+            },
+            "message": { "type": "string" }
+          }
+        },
+        "raw": { "$ref": "#/$defs/raw" }
+      }
+    },
+    "raw": {
+      "type": "object",
+      "required": ["payload", "map"],
+      "properties": {
+        "payload": { "type": "string" },
+        "map": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    }
+  }
+}
