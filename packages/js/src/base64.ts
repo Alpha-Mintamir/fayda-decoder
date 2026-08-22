@@ -9,7 +9,7 @@ const hasBuffer = typeof Buffer !== "undefined" && typeof Buffer.from === "funct
  * Returns null if the input is not valid base64url.
  */
 export function base64UrlDecode(input: string): Uint8Array | null {
-  if (!/^[A-Za-z0-9\-_]+$/.test(input)) return null;
+  if (!/^[A-Za-z0-9\\-_]+={0,2}$/.test(input)) return null;
   let b64 = input.replace(/-/g, "+").replace(/_/g, "/");
   const rem = b64.length % 4;
   if (rem === 1) return null;
