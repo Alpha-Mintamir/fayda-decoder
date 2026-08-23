@@ -24,7 +24,7 @@ export function decodePayload(text: string, options: DecodeOptions = {}): FaydaR
   const facePart = payload.slice(0, dltIdx);
   const rest = payload.slice(dltIdx + ":DLT:".length);
 
-  const signIdx = rest.indexOf(":SIGN:");
+  const signIdx = rest.lastIndexOf(":SIGN:");
   if (signIdx === -1) return notFayda();
   const fieldsPart = rest.slice(0, signIdx);
   const jws = rest.slice(signIdx + ":SIGN:".length);
@@ -106,6 +106,9 @@ function parseDob(value: string | undefined): string | null {
   const month = Number(mo);
   const day = Number(d);
   const date = new Date(Date.UTC(year, month - 1, day));
+  // Date.UTC maps years 0-99 to 1900-1999. Pin the parsed year so
+  // 0099/01/01 validates as year 99, not 1999.
+  date.setUTCFullYear(year);
   const real =
     date.getUTCFullYear() === year &&
     date.getUTCMonth() === month - 1 &&

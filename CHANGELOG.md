@@ -5,6 +5,17 @@ All notable changes to the `fayda-decoder` npm package.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Split the JWS on the last `:SIGN:` marker so an earlier occurrence in the
+  name field does not swallow the real signature (`@ben-on-tech`).
+- Pin years below 100 after `Date.UTC` so they are not remapped to 1900-1999
+  (`@ben-on-tech`).
+- Accept optional `=` padding in base64url face data, without treating `\` as
+  a valid alphabet character.
+
 ## 0.1.0 — unreleased
 
 Initial release.
